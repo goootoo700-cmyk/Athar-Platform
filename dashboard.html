@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — ATHAR</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="../index.html" class="logo"><span class="mark">أ</span><span>ATHAR<small>أَثَر</small></span></a>
+    <nav>
+      <a href="#" data-tab="overview">📊 نظرة عامة</a>
+      <a href="#" data-tab="reports">📢 البلاغات</a>
+      <a href="#" data-tab="initiatives">🤝 المبادرات</a>
+      <a href="#" data-tab="volunteers">🧑‍🤝‍🧑 المتطوعون</a>
+      <a href="#" data-tab="help">🆘 طلبات المساعدة</a>
+      <a href="#" data-tab="users">👥 المستخدمون</a>
+      <a href="#" data-tab="stories">🌟 قصص النجاح</a>
+      <a href="#" data-tab="settings">⚙️ الإعدادات</a>
+      <a href="#" data-logout>🚪 خروج</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <div class="admin-head">
+      <h1>لوحة تحكم الإدارة</h1>
+      <div class="flex gap-10">
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <a href="../index.html" class="btn btn-ghost btn-sm">← الموقع</a>
+      </div>
+    </div>
+
+    <!-- Overview -->
+    <section class="admin-panel" data-panel="overview">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="kpiReports">0</div><div class="lbl">إجمالي البلاغات</div></div>
+        <div class="kpi"><div class="val" id="kpiSolved">0</div><div class="lbl">بلاغات تم حلها</div></div>
+        <div class="kpi"><div class="val" id="kpiInitiatives">0</div><div class="lbl">المبادرات</div></div>
+        <div class="kpi"><div class="val" id="kpiVolunteers">0</div><div class="lbl">المتطوعون</div></div>
+        <div class="kpi"><div class="val" id="kpiHelp">0</div><div class="lbl">طلبات المساعدة</div></div>
+      </div>
+      <p class="muted" style="font-size:.85rem">
+        ⚠️ ملاحظة أمنية: حماية لوحة الإدارة هنا على مستوى الواجهة فقط. عند ربط Firebase، يجب استخدام
+        <strong>Firebase Auth + Custom Claims + Firestore Rules</strong> لتطبيق صلاحيات حقيقية على الخادم.
+      </p>
+    </section>
+
+    <!-- Reports -->
+    <section class="admin-panel hidden" data-panel="reports">
+      <h2 style="margin-bottom:16px;color:var(--primary)">إدارة البلاغات</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>الرقم</th><th>العنوان</th><th>المركز</th><th>الحالة</th><th>التاريخ</th><th>تحديث الحالة</th></tr>
+          </thead>
+          <tbody id="reportsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Initiatives -->
+    <section class="admin-panel hidden" data-panel="initiatives">
+      <h2 style="margin-bottom:16px;color:var(--primary)">إدارة المبادرات</h2>
+      <div class="form-wrap" style="margin-bottom:24px;padding:24px">
+        <h3 style="margin-bottom:12px;color:var(--primary)">إضافة مبادرة جديدة</h3>
+        <form id="addInitiativeForm" class="form-grid">
+          <div class="field"><label>الاسم</label><input name="title" required></div>
+          <div class="field"><label>النوع</label>
+            <select name="type"><option>بيئة</option><option>تعليم</option><option>صحة</option><option>عام</option></select>
+          </div>
+          <div class="field"><label>المكان</label><input name="location" required></div>
+          <div class="field"><label>التاريخ</label><input type="date" name="date" required></div>
+          <div class="field"><label>عدد المتطوعين المطلوب</label><input type="number" name="needed" min="1" value="10" required></div>
+          <div class="field full"><label>الوصف</label><textarea name="description" required></textarea></div>
+          <div class="field full"><button class="btn btn-primary" type="submit">➕ إضافة</button></div>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الرقم</th><th>الاسم</th><th>المكان</th><th>المسجلون</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="initiativesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Volunteers -->
+    <section class="admin-panel hidden" data-panel="volunteers">
+      <h2 style="margin-bottom:16px;color:var(--primary)">طلبات التطوع</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاسم</th><th>المجال</th><th>المنطقة</th><th>التواصل (مخفي)</th><th>التاريخ</th></tr></thead>
+          <tbody id="volunteersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <section class="admin-panel hidden" data-panel="help">
+      <h2 style="margin-bottom:16px;color:var(--primary)">طلبات المساعدة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>النوع</th><th>المنطقة</th><th>الوصف</th><th>التاريخ</th></tr></thead>
+          <tbody id="helpTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Users -->
+    <section class="admin-panel hidden" data-panel="users">
+      <h2 style="margin-bottom:16px;color:var(--primary)">المستخدمون</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>تاريخ الانضمام</th></tr></thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section class="admin-panel hidden" data-panel="stories">
+      <h2 style="margin-bottom:16px;color:var(--primary)">قصص النجاح</h2>
+      <div class="form-wrap" style="margin-bottom:24px;padding:24px">
+        <h3 style="margin-bottom:12px;color:var(--primary)">إضافة قصة</h3>
+        <form id="addStoryForm" class="form-grid">
+          <div class="field"><label>العنوان</label><input name="title" required></div>
+          <div class="field"><label>أيقونة</label><input name="icon" placeholder="🌳"></div>
+          <div class="field full"><label>الملخص</label><textarea name="summary" required></textarea></div>
+          <div class="field full"><button class="btn btn-primary" type="submit">➕ إضافة</button></div>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الأيقونة</th><th>العنوان</th><th>الملخص</th><th>إجراء</th></tr></thead>
+          <tbody id="storiesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="admin-panel hidden" data-panel="settings">
+      <h2 style="margin-bottom:16px;color:var(--primary)">إعدادات الموقع</h2>
+      <div class="form-wrap" style="padding:24px">
+        <p class="muted">الإعدادات المتقدمة ستُفعَّل بعد ربط Firebase.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/reports.js"></script>
+<script src="../js/initiatives.js"></script>
+<script src="../js/stats.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>
