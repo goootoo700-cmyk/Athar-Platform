@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>طلب مساعدة — ATHAR</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 
@@ -35,58 +35,25 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <span class="accent"></span>
-      <h2>طلب مساعدة</h2>
-      <p>سجّل احتياجك بسرية تامة — تتم مراجعة الطلبات قبل قبولها.</p>
-    </div>
-
+    <div class="section-head"><span class="accent"></span><h2>طلب مساعدة</h2><p>سجّل احتياجك بسرية تامة — تتم مراجعة الطلبات قبل قبولها.</p></div>
     <div class="form-wrap">
       <form id="helpForm" novalidate>
         <div class="form-grid">
-          <div class="field full">
-            <label>نوع المساعدة <span class="req">*</span></label>
-            <select name="type">
-              <option value="">— اختر —</option>
-              <option>مساعدات دراسية</option>
-              <option>مساعدات طبية</option>
-              <option>مساعدات غذائية</option>
-              <option>دعم نفسي</option>
-              <option>أخرى</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label>وصف الاحتياج <span class="req">*</span></label>
-            <textarea name="description" placeholder="اشرح احتياجك بالتفصيل..."></textarea>
-          </div>
-          <div class="field">
-            <label>المنطقة <span class="req">*</span></label>
-            <input type="text" name="region" placeholder="مثال: مشتول السوق">
-          </div>
-          <div class="field">
-            <label>وسيلة تواصل خاصة <span class="req">*</span></label>
-            <input type="text" name="contact" placeholder="رقم هاتف أو بريد إلكتروني">
-          </div>
-          <div class="field full">
-            <button type="submit" class="btn btn-primary btn-block">📨 إرسال الطلب</button>
-            <span class="hint">🔒 بياناتك لن تُنشر للعامة، وستتم مراجعة الطلب من فريق الإدارة.</span>
-          </div>
+          <div class="field full"><label>نوع المساعدة <span class="req">*</span></label><select name="type"><option value="">— اختر —</option><option>مساعدات دراسية</option><option>مساعدات طبية</option><option>مساعدات غذائية</option><option>دعم نفسي</option><option>أخرى</option></select></div>
+          <div class="field full"><label>وصف الاحتياج <span class="req">*</span></label><textarea name="description" placeholder="اشرح احتياجك بالتفصيل..."></textarea></div>
+          <div class="field"><label>المنطقة <span class="req">*</span></label><input type="text" name="region" placeholder="مثال: مشتول السوق"></div>
+          <div class="field"><label>وسيلة تواصل خاصة <span class="req">*</span></label><input type="text" name="contact" placeholder="رقم هاتف أو بريد إلكتروني"></div>
+          <div class="field full"><button type="submit" class="btn btn-primary btn-block">📨 إرسال الطلب</button><span class="hint">🔒 بياناتك لن تُنشر للعامة.</span></div>
         </div>
       </form>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-bottom">
-      Designed &amp; Developed by <strong>Abdelrahman Adel Elmokdem</strong> — ATHAR © 2025
-    </div>
-  </div>
-</footer>
+<footer class="footer"><div class="container"><div class="footer-bottom">Designed &amp; Developed by <strong>Abdelrahman Adel Elmokdem</strong> — ATHAR © 2025</div></div></footer>
 
-<script src="js/app.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/help.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script src="help.js"></script>
 </body>
 </html>

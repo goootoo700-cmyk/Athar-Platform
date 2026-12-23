@@ -1,9 +1,11 @@
 ﻿/* ============================================================
    ATHAR | أَثَر — Authentication (Local demo)
    NOTE: Front-end demo only. Real auth MUST be server-side.
+   Designed & Developed by Abdelrahman Adel Elmokdem
    ============================================================ */
 
 const Auth = {
+  /* ---------- Hash (demo only — NOT for production) ---------- */
   hash(str) {
     let h = 0;
     for (let i = 0; i < str.length; i++) {
@@ -13,6 +15,7 @@ const Auth = {
     return String(h);
   },
 
+  /* ---------- Register ---------- */
   register({ name, email, password, phone }) {
     const users = ATHAR.read(ATHAR.KEYS.users, []);
     if (users.some(u => u.email === email)) {
@@ -33,6 +36,7 @@ const Auth = {
     return { ok: true, user };
   },
 
+  /* ---------- Login ---------- */
   login(email, password) {
     const users = ATHAR.read(ATHAR.KEYS.users, []);
     const user = users.find(u => u.email === email && u.password === this.hash(password));
@@ -41,20 +45,23 @@ const Auth = {
     return { ok: true, user };
   },
 
+  /* ---------- Logout ---------- */
   logout() {
     ATHAR.clearSession();
-    location.href = '../index.html';
+    location.href = 'index.html';
   },
 
+  /* ---------- Status ---------- */
   isLoggedIn() {
     return !!ATHAR.getSession();
   },
 
+  /* ---------- Admin guard (UI-level only) ---------- */
   requireAdmin() {
     const s = ATHAR.getSession();
     if (!s || s.role !== 'admin') {
       ATHAR.toast('هذه الصفحة مخصصة للإدارة فقط.', 'error');
-      setTimeout(() => location.href = '../login.html', 1200);
+      setTimeout(() => location.href = 'login.html', 1200);
       return false;
     }
     return true;
@@ -94,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = Auth.login(email, password);
       if (!res.ok) return ATHAR.toast(res.message, 'error');
       ATHAR.toast('مرحبًا بك!', 'success');
-      setTimeout(() => location.href = res.user.role === 'admin' ? 'admin/dashboard.html' : 'index.html', 900);
+      setTimeout(() => location.href = res.user.role === 'admin' ? 'dashboard.html' : 'index.html', 900);
     });
   }
 

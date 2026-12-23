@@ -9,13 +9,9 @@
 </head>
 <body>
 
-<!-- Navbar -->
 <header class="navbar">
   <div class="container nav-inner">
-    <a href="index.html" class="logo">
-      <span class="mark">أ</span>
-      <span>ATHAR<small>أَثَر</small></span>
-    </a>
+    <a href="index.html" class="logo"><span class="mark">أ</span><span>ATHAR<small>أَثَر</small></span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">الرئيسية</a></li>
       <li><a href="initiatives.html">المبادرات</a></li>
@@ -27,9 +23,7 @@
     </ul>
     <div class="nav-actions">
       <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع">🌙</button>
-      <button class="icon-btn" id="notifToggle" aria-label="الإشعارات">
-        🔔 <span class="badge" id="notifBadge">0</span>
-      </button>
+      <button class="icon-btn" id="notifToggle" aria-label="الإشعارات">🔔 <span class="badge" id="notifBadge">0</span></button>
       <a href="login.html" class="btn btn-outline btn-sm" data-guest>دخول</a>
       <a href="register.html" class="btn btn-primary btn-sm" data-guest>تسجيل</a>
       <a href="#" class="btn btn-ghost btn-sm" data-auth data-logout>خروج</a>
@@ -37,19 +31,14 @@
     </div>
   </div>
 </header>
-
 <div class="notif-panel" id="notifPanel"></div>
 
-<!-- Hero -->
 <section class="hero">
   <div class="container hero-grid">
     <div>
       <span class="hero-badge"><span class="dot"></span> منصة مجتمعية في مشتول السوق</span>
       <h1>كل خطوة صغيرة <span class="gold">تصنع فرقًا</span></h1>
-      <p>
-        أَثَر منصة تربط أفراد المجتمع بالمبادرات التطوعية والاحتياجات المحلية،
-        لتحويل المشكلات إلى فرص حقيقية للمشاركة والحلول.
-      </p>
+      <p>أَثَر منصة تربط أفراد المجتمع بالمبادرات التطوعية والاحتياجات المحلية، لتحويل المشكلات إلى فرص حقيقية للمشاركة والحلول.</p>
       <div class="hero-actions">
         <a href="report.html" class="btn btn-primary">📢 أبلغ عن مشكلة</a>
         <a href="initiatives.html" class="btn btn-gold">🤝 شارك في مبادرة</a>
@@ -63,7 +52,6 @@
   </div>
 </section>
 
-<!-- Stats -->
 <section class="section-sm">
   <div class="container">
     <div class="stats-grid">
@@ -72,55 +60,33 @@
       <div class="stat-card"><div class="stat-num gold" id="statVolunteers">0</div><div class="stat-label">مشارك ومتطوع</div></div>
       <div class="stat-card"><div class="stat-num" id="statRegions">0</div><div class="stat-label">منطقة مستفيدة</div></div>
     </div>
-    <p class="text-center muted mt-20" style="font-size:.8rem">
-      * الأرقام تُحسب مباشرة من البيانات التجريبية المخزنة محليًا — وليست إنجازات حقيقية.
-    </p>
+    <p class="text-center muted mt-20" style="font-size:.8rem">* الأرقام تُحسب من البيانات التجريبية المخزنة محليًا — وليست إنجازات حقيقية.</p>
   </div>
 </section>
 
-<!-- Latest Initiatives -->
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <span class="accent"></span>
-      <h2>أحدث المبادرات</h2>
-      <p>كن جزءًا من المبادرة القادمة — سجّل الآن وشارك في صناعة الأثر.</p>
-    </div>
+    <div class="section-head"><span class="accent"></span><h2>أحدث المبادرات</h2><p>كن جزءًا من المبادرة القادمة — سجّل الآن وشارك في صناعة الأثر.</p></div>
     <div class="cards-grid" id="latestInitiatives"></div>
-    <div class="text-center mt-30">
-      <a href="initiatives.html" class="btn btn-outline">عرض كل المبادرات</a>
-    </div>
+    <div class="text-center mt-30"><a href="initiatives.html" class="btn btn-outline">عرض كل المبادرات</a></div>
   </div>
 </section>
 
-<!-- Latest Reports -->
 <section class="section" style="background:var(--bg-soft)">
   <div class="container">
-    <div class="section-head">
-      <span class="accent"></span>
-      <h2>أحدث البلاغات المنشورة</h2>
-      <p>بلاغات تمت مراجعتها والموافقة عليها من قبل فريق الإدارة.</p>
-    </div>
+    <div class="section-head"><span class="accent"></span><h2>أحدث البلاغات المنشورة</h2><p>بلاغات تمت مراجعتها والموافقة عليها من قبل فريق الإدارة.</p></div>
     <div class="cards-grid" id="latestReports"></div>
   </div>
 </section>
 
-<!-- Success Stories -->
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <span class="accent"></span>
-      <h2>قصص النجاح</h2>
-      <p>تجارب حقيقية تحوّلت فيها المشكلات إلى فرص.</p>
-    </div>
+    <div class="section-head"><span class="accent"></span><h2>قصص النجاح</h2><p>تجارب حقيقية تحوّلت فيها المشكلات إلى فرص.</p></div>
     <div class="cards-grid" id="latestStories"></div>
-    <div class="text-center mt-30">
-      <a href="achievements.html" class="btn btn-outline">كل الإنجازات</a>
-    </div>
+    <div class="text-center mt-30"><a href="achievements.html" class="btn btn-outline">كل الإنجازات</a></div>
   </div>
 </section>
 
-<!-- CTA -->
 <section class="section-sm">
   <div class="container">
     <div class="form-wrap text-center" style="background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border:none">
@@ -134,47 +100,25 @@
   </div>
 </section>
 
-<!-- Footer -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div>
         <div class="logo"><span class="mark">أ</span><span>ATHAR<small>أَثَر</small></span></div>
-        <p>منصة مجتمعية تهدف إلى ربط أفراد المجتمع بالمبادرات التطوعية والاحتياجات المحلية، وتحويل المشكلات إلى فرص للمشاركة والحلول.</p>
+        <p>منصة مجتمعية تربط أفراد المجتمع بالمبادرات التطوعية والاحتياجات المحلية.</p>
       </div>
-      <div>
-        <h4>روابط سريعة</h4>
-        <ul>
-          <li><a href="index.html">الرئيسية</a></li>
-          <li><a href="initiatives.html">المبادرات</a></li>
-          <li><a href="achievements.html">الإنجازات</a></li>
-          <li><a href="about.html">عن المنصة</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>شارك</h4>
-        <ul>
-          <li><a href="report.html">الإبلاغ عن مشكلة</a></li>
-          <li><a href="volunteer.html">التطوع</a></li>
-          <li><a href="help.html">طلب مساعدة</a></li>
-          <li><a href="login.html">دخول</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>الرسالة</h4>
-        <p>التكنولوجيا ليست مجرد أكواد، بل وسيلة لصناعة أثر حقيقي في حياة الناس.</p>
-      </div>
+      <div><h4>روابط سريعة</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="achievements.html">الإنجازات</a></li><li><a href="about.html">عن المنصة</a></li></ul></div>
+      <div><h4>شارك</h4><ul><li><a href="report.html">الإبلاغ عن مشكلة</a></li><li><a href="volunteer.html">التطوع</a></li><li><a href="help.html">طلب مساعدة</a></li><li><a href="login.html">دخول</a></li></ul></div>
+      <div><h4>الرسالة</h4><p>التكنولوجيا ليست مجرد أكواد، بل وسيلة لصناعة أثر حقيقي في حياة الناس.</p></div>
     </div>
-    <div class="footer-bottom">
-      Designed &amp; Developed by <strong>Abdelrahman Adel Elmokdem</strong> — ATHAR © 2025
-    </div>
+    <div class="footer-bottom">Designed &amp; Developed by <strong>Abdelrahman Adel Elmokdem</strong> — ATHAR © 2025</div>
   </div>
 </footer>
 
-<script src="js/app.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/initiatives.js"></script>
-<script src="js/achievements.js"></script>
-<script src="js/stats.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script src="initiatives.js"></script>
+<script src="achievements.js"></script>
+<script src="stats.js"></script>
 </body>
 </html>

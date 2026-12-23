@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>التطوع — ATHAR</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 
@@ -35,63 +35,26 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <span class="accent"></span>
-      <h2>سجّل كمتطوع</h2>
-      <p>شاركنا مهاراتك ووقتك — وسنعرض بيانات التواصل بشكل خاص وآمن.</p>
-    </div>
-
+    <div class="section-head"><span class="accent"></span><h2>سجّل كمتطوع</h2><p>شاركنا مهاراتك ووقتك — وسنعرض بيانات التواصل بشكل خاص وآمن.</p></div>
     <div class="form-wrap">
       <form id="volunteerForm" novalidate>
         <div class="form-grid">
-          <div class="field full">
-            <label>الاسم الكامل <span class="req">*</span></label>
-            <input type="text" name="name" placeholder="اسمك الثلاثي">
-          </div>
-          <div class="field full">
-            <label>المهارات <span class="req">*</span></label>
-            <textarea name="skills" placeholder="مثال: تصميم جرافيك، تدريس، تنظيم فعاليات..."></textarea>
-          </div>
-          <div class="field">
-            <label>مجال التطوع <span class="req">*</span></label>
-            <select name="field">
-              <option value="">— اختر —</option>
-              <option>تعليم</option>
-              <option>صحة</option>
-              <option>بيئة</option>
-              <option>تنظيم فعاليات</option>
-              <option>إعلام وتصوير</option>
-              <option>أخرى</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>المنطقة <span class="req">*</span></label>
-            <input type="text" name="region" placeholder="مثال: مشتول السوق">
-          </div>
-          <div class="field full">
-            <label>وسيلة تواصل خاصة وآمنة <span class="req">*</span></label>
-            <input type="text" name="contact" placeholder="رقم هاتف أو بريد إلكتروني">
-            <span class="hint">🔒 لن تُعرض بياناتك للعامة، وتُستخدم فقط للتواصل معك.</span>
-          </div>
-          <div class="field full">
-            <button type="submit" class="btn btn-primary btn-block">🤝 إرسال طلب التطوع</button>
-          </div>
+          <div class="field full"><label>الاسم الكامل <span class="req">*</span></label><input type="text" name="name" placeholder="اسمك الثلاثي"></div>
+          <div class="field full"><label>المهارات <span class="req">*</span></label><textarea name="skills" placeholder="مثال: تصميم جرافيك، تدريس، تنظيم فعاليات..."></textarea></div>
+          <div class="field"><label>مجال التطوع <span class="req">*</span></label><select name="field"><option value="">— اختر —</option><option>تعليم</option><option>صحة</option><option>بيئة</option><option>تنظيم فعاليات</option><option>إعلام وتصوير</option><option>أخرى</option></select></div>
+          <div class="field"><label>المنطقة <span class="req">*</span></label><input type="text" name="region" placeholder="مثال: مشتول السوق"></div>
+          <div class="field full"><label>وسيلة تواصل خاصة وآمنة <span class="req">*</span></label><input type="text" name="contact" placeholder="رقم هاتف أو بريد إلكتروني"><span class="hint">🔒 لن تُعرض بياناتك للعامة.</span></div>
+          <div class="field full"><button type="submit" class="btn btn-primary btn-block">🤝 إرسال طلب التطوع</button></div>
         </div>
       </form>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-bottom">
-      Designed &amp; Developed by <strong>Abdelrahman Adel Elmokdem</strong> — ATHAR © 2025
-    </div>
-  </div>
-</footer>
+<footer class="footer"><div class="container"><div class="footer-bottom">Designed &amp; Developed by <strong>Abdelrahman Adel Elmokdem</strong> — ATHAR © 2025</div></div></footer>
 
-<script src="js/app.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/volunteer.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script src="volunteer.js"></script>
 </body>
 </html>
